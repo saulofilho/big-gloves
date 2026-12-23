@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"test":"node test/rules.mjs && node test/climb.mjs && node test/balance.mjs"}}

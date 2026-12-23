@@ -1,0 +1,4 @@
+// Paste-in helpers for driving the page by hand: time in jumps, drawn only at the end.
+window.run = (s, f = () => false) => { bg.still = true; for (let i = 0; i < s * 60 && !f(); i++) { bg.advance(1 / 60); if (i % 2) bg.paint(1 / 30); } bg.paint(1 / 60); return [bg.state, bg.g?.phase, bg.g?.round, bg.g?.clock | 0]; };
+window.snap = n => { const c = document.createElement('canvas'), k = 2; c.width = bg.ring.w; c.height = bg.ring.h; c.getContext('2d').drawImage(bg.ring.c, 0, 0); (window.wall ??= []).push(c); return n; };
+window.gallery = () => { const d = document.createElement('div'); d.id = 'gal'; d.style.cssText = 'position:fixed;inset:0;background:#333;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start;z-index:9'; for (const c of wall) { c.style.width = '100%'; d.append(c); } document.body.append(d); window.wall = []; };

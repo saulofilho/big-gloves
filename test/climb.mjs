@@ -1,0 +1,6 @@
+// The climb, played by a careful computer: it must be possible, and not free.
+import { begin, train, settle, rival, fighter, levelOf, roundsOf, age, record, venueOf } from '../src/climb.js'; import { bout, check } from './run.mjs';
+const PLAN = ['bag', 'spar', 'road', 'rope', 'spar', 'rest']; let champs = 0, fights = 0, one; const tried = [];
+for (let s = 0; s < 14; s++) { const c = begin({ first: 'Sal', last: 'Costa', style: ['slick', 'bully', 'balanced'][s % 3], look: {} }); let n = 0; while (!c.over && n < 40) { while (c.sessions) train(c, c.wear > 30 ? 'rest' : PLAN[(n * 3 + c.sessions) % 6]); const g = bout(fighter(c), rival(c), .72, levelOf(c), { rounds: roundsOf(c), seed: s * 100 + n }); settle(c, g); n++; } if (c.champ) { champs++; fights += n; } tried.push(record(c) + (c.champ ? '*' : '')); one = c; }
+console.log(tried.join(' '), 'fights to the top', (fights / champs).toFixed(1)); check(champs >= 9, `${champs} of 14 reach the top`); check(fights / champs > 11, 'it takes some losing');
+check(age(one) >= 21 && one.log.length === one.w + one.l + one.d, 'the calendar and the record agree'); { const c = begin({ first: 'a', last: 'b', style: 'slick' }); check(venueOf(c) === 'yard' && train(c, 'bag') && train(c, 'spar') && train(c, 'rest') && !train(c, 'bag'), 'three sessions a camp'); check(c.me.power > 56 && c.me.power < 70, 'work shows'); }

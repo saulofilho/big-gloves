@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIG GLOVES</title>
+<meta name="description" content="An ode to Bruisers 2D Boxing: pixel boxing in the browser. Slip, counter, hold on, and climb past ten men.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="BIG GLOVES">
+<meta property="og:description" content="An ode to Bruisers 2D Boxing: pixel boxing in the browser. Slip, counter, hold on, and climb past ten men.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://saulofilho.github.io/big-gloves/media/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<h1 class="sr">BIG GLOVES</h1>
+<canvas id="view" role="img" aria-label="A pixel boxing ring seen from the side, with two boxers and a referee"></canvas>
+<header id="board" hidden>
+  <div class="man" id="manA"><span class="face"></span><div><p></p><i class="head"></i><i class="wind"></i></div></div>
+  <div id="when"><p></p><small></small></div>
+  <div class="man" id="manB"><span class="face"></span><div><p></p><i class="head"></i><i class="wind"></i></div></div>
+</header>
+<button id="pause" hidden>Pause</button>
+<p id="caption" hidden></p>
+<nav id="keys" aria-label="Controls" hidden></nav>
+<nav id="pads" aria-label="Touch controls" hidden></nav>
+<main id="sheet"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
