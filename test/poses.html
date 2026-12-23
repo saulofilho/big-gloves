@@ -1,10 +1,10 @@
-<!DOCTYPE html><meta charset="utf-8"><body style="background:#4a4452;margin:0"><canvas id="c" width="1240" height="800" style="image-rendering:pixelated"></canvas>
+<!DOCTYPE html><meta charset="utf-8"><body style="background:#4a4452;margin:0"><canvas id="c" width="620" height="420" style="image-rendering:pixelated;width:1860px"></canvas>
 <script type="module">
-import { Clay, sculpt } from '../src/body.js'; import { POSES, posture } from '../src/pose.js'; import { BOXERS } from '../src/boxers.js';
-const g = c.getContext('2d'); g.imageSmoothingEnabled = false; const cl = new Clay(150, 140, 1); let i = 0; const d = { head: 100, body: 100, cut: 0 };
-const put = (p, L, d2 = d, flip) => { cl.flip = flip; const [, im] = sculpt(cl, p, L, d2); g.drawImage(im, (i % 8) * 150 + 10, (i / 8 | 0) * 132 - 6); i++; };
-for (const n in POSES) put(POSES[n], { ...BOXERS[i % 12].look, ref: n === 'point' || n === 'wave' }, i > 5 && i < 12 ? { head: 20, body: 30, cut: 60 } : d);
-for (const n of ['jab', 'straight', 'hook', 'uppercut', 'overhand']) for (const t of n === 'jab' ? [4, 8] : [5, 14]) put(posture({ act: 'punch', punch: n, t, up: n === 'jab' ? 8 : 14, back: 16, zone: 'head', duck: 0, side: 0, vx: 0 }, { H: [58, 92], B: [52, 68] }, { walk: 0 }, 0).p, BOXERS[i % 12].look);
+import { Clay, sculpt } from '../src/body.js'; import { POSES, posture } from '../src/pose.js'; import { BOXERS } from '../src/boxers.js'; import { portrait, VENUES } from '../src/ring.js';
+const g = c.getContext('2d'); g.imageSmoothingEnabled = false; const cl = new Clay(110, 100); let i = 0; const d = { head: 100, body: 100, cut: 0 }, lamps = Object.values(VENUES).map(v => v.lamp);
+const put = (p, L, d2 = d, flip) => { cl.flip = flip; cl.lamp = lamps[i % 4]; const [, im] = sculpt(cl, p, L, d2); g.drawImage(im, (i % 10) * 62 - 20, (i / 10 | 0) * 82 - 8); i++; };
 for (let k = 0; k < 12; k++) put(POSES.guard, BOXERS[k].look, d, k > 5);
-const b = new Clay(230, 230, 4.2); b.oy = 470; for (const [x, k] of [[0, 1], [1, 4], [2, 9], [3, 5]]) { const [, im] = sculpt(b, POSES.guard, BOXERS[k].look, x > 1 ? { head: 20, body: 50, cut: 60 } : d); g.drawImage(im, x * 240, 660); }
+for (const n in POSES) put(POSES[n], { ...BOXERS[i % 12].look, ref: n === 'point' || n === 'wave' }, i > 17 && i < 24 ? { head: 20, body: 30, cut: 60 } : d);
+for (const n of ['jab', 'straight', 'hook', 'uppercut', 'overhand']) for (const t of n === 'jab' ? [4, 8] : [5, 14]) put(posture({ act: 'punch', punch: n, t, up: n === 'jab' ? 8 : 14, back: 16, zone: 'head', duck: 0, side: 0, vx: 0 }, { H: [58, 92], B: [52, 68] }, { walk: 0 }, 0).p, BOXERS[i % 12].look);
+for (let k = 0; k < 12; k++) g.drawImage(portrait(BOXERS[k].look, k > 5 ? { head: 20, body: 50, cut: 60, hurt: k > 8 } : d), 250 + k * 28, 390);
 </script>

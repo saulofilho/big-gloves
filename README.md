@@ -67,11 +67,18 @@ Then open http://localhost:9353.
 
 ## How it is made
 
-No image files in the game. Every boxer is about fifty capsules and ellipsoids,
-posed and drawn straight into pixels again for every frame, with four flat tones
-and an ink line. That is why a glove really reaches the chin it hits, and why
-the eye swells and the cut opens on the same model you see in the corner
-portraits.
+No image files in the game. The look is the gritty kind of pixel art, with
+[Mother Russia Bleeds](https://store.steampowered.com/app/361300/Mother_Russia_Bleeds/)
+on the wall while drawing: big pixels, small heads, no outlines, black shadows,
+one strong lamp in every place.
+
+- **Bodies** are capsules and ellipsoids, posed and drawn again as six flat tones,
+  thirteen drawings a second, a little faster on a punch. That is why a glove
+  really reaches the chin it hits. Muscles are grooves, cloth has folds.
+- **Heads** are placed by hand, dot by dot, as text in `src/body.js`: a face, six
+  haircuts, two beards, a mouthguard, and the dots where a cut bleeds.
+- **Rooms** are painted flat, then lit: the light falls in a few levels, with dots
+  between them. Each crowd is drawn in only five inks.
 
 | File | What it holds |
 | --- | --- |
